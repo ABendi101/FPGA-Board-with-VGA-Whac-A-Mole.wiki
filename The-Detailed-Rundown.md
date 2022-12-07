@@ -1,4 +1,4 @@
-The detailed rundown:
+**The detailed rundown:**
 
 The game runs off of the wam_main.v module which calls out the many different modules to complete tasks for it. Since this game runs on a 50MHz clock, the game is constantly instantiating these other modules so they update the display almost instantaneously. I will explain how the game it'self works and then Get into the display of the board and the VGA.
 
@@ -17,7 +17,7 @@ While all this is going on, the wam_dis.v is displaying on the FPGA board. It ta
 
 
 
-Onto the interesting part, VGA Display:
+**Onto the interesting part, VGA Display:**
 The projectVGA.v file works as a home base module for the rest of the VGA modules. vga_adapter.v, vga_adress_translater.v, vga_controller.v, and vga_pll.v were part of one big zip file credited to Chris Lallo and all the following information about the files was written in the files already.
 
 vga_adapter.v: This is an implementation of a VGA Adapter. The adapter uses VGA mode signalling to initiate
@@ -33,7 +33,7 @@ vga_pll.v: This module is what facilitates the communication between the monitor
 
 
 
-As for what you see when playing:
+**As for what you see when playing:**
 
 All you have to worry about when editing the visuals of the game, is the projectVGA.v file and the rectangle.v file. The rectangle.v file was preset for me to draw only a rectangle, given to me by Jacob Gardner. The manipulation of the finite state machines and implementation of another always block is where the moles and holes comes into play. 
 
