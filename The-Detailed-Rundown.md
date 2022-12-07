@@ -34,7 +34,18 @@ vga_pll.v: This module is what facilitates the communication between the monitor
 
 
 As for what you see when playing:
-All you have to worry about when editing the visuals of the game, is the projectVGA.v file and the visaul.v file.
+
+All you have to worry about when editing the visuals of the game, is the projectVGA.v file and the rectangle.v file. The rectangle.v file was preset for me to draw only a rectangle, given to me by Jacob Gardner. The manipulation of the finite state machines and implementation of another always block is where the moles and holes comes into play. 
+
+projectVGA.v is nothing more than a middle man between the wam_main.v file, and the rectangle.v and vga_adapter.v files. The wam_main.v file instantiates the projectVGA.v file and thats it for vga files in wam_main.v. The instantiation of the rectangle.v and vga_adapter occurs within projectVGA.v. 
+
+The general idea of our vga system is that we continuously recreate our background to the game. So every pixel is constantly being replaced because the FSM works on a constant clock. The question then, is if the pixel is in a location where there MIGHT be a mole or a hole. So within a alway block it shall check to see if it's in the location of a hole and then will see if there is actually a mole there, and changes the color of that pixel accordingly. To see how we did this ill go into more depth.
+
+projectVGA.v is passed in clk, rst, plot, hole, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK, VGA_SYNC, VGA_CLK. clk is constant, rst is always 1 because we never want the display to disappear mid game, and plot is always 1 because of the same reason. VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK, VGA_SYNC, VGA_CLK are all pins for the FPGA board to communicate through the VGA cable the right way and display what we want it to. The only thing we really worry about at first is "hole". 
+
+wam_main.v passes in the 8 bit register called "hole". projectVGA then sends this into rectangle.v. rectangle.v didn't initially have a port for this so it had to be added to the port list. I then created a whole new always block with many if statements that checked the x and y values of the current pixel it was manipulating. If the pixel was within a certain range, it changed the color to a hole color I chose(some shade of brown). It does this the second the game loads into the FPGA. Once the moles start forming the "holes" register I was talking about is checked in the always block. So lets say holes 1 and 3 have moles, then the back will recreate itself pixel by pixel and check to see what color it should be. The if statements for holes 1 and 3 check pixels in those areas of the screen we want a mole, and if it lies within a certain range of x and y, the color is changed. This is done so fast that the moles will show up even though they work independently of each other. 
+
+The only issue we ran in to is that since the preset FSM was only set up to make a rectangle once and stop, I had to make it continuously run by changing the final state and send back to the initial state "START".
 
 
 
