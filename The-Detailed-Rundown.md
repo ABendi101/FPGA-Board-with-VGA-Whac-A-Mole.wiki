@@ -14,5 +14,27 @@ Then information is sent on into wam_scr.v. This File contains wam_scr() and wam
 
 While all this is going on, the wam_dis.v is displaying on the FPGA board. It takes in the "score" register. Within wam_dis.v we have wam_dis(), wam_led(), and wam_lst(). wam_main.v calls on wam_led() directly and sends it the "holes" register telling you what moles are up and which ones aren't. wam_led() then turns the led's on above the switches where there is a mole. wam_lst() is also called straight from the main module and tells it the difficulty level. All this info is sent into wam_dis() where is uses the seven segment decoders to display the score and difficulty. The seven segment decoder files are instantiated within wam_dis(). 
 
+
+
+
 Onto the interesting part, VGA Display:
+The projectVGA.v file works as a home base module for the rest of the VGA modules. vga_adapter.v, vga_adress_translater.v, vga_controller.v, and vga_pll.v were part of one big zip file credited to Chris Lallo and all the following information about the files was written in the files already.
+
+vga_adapter.v: This is an implementation of a VGA Adapter. The adapter uses VGA mode signalling to initiate
+a 640x480 resolution mode on a computer monitor, with a refresh rate of approximately 60Hz. It is designed for easy use in an early digital logic design course to facilitate student projects on the Altera DE2 Educational board. This implementation of the VGA adapter can display images of varying colour depth at a resolution of 320x240 or 160x120 superpixels. The concept of superpixels is introduced to reduce the amount of on-chip memory used by the adapter. The following table shows the number of bits of on-chip memory used by the adapter in various resolutions and colour depths.
+
+vga_adress_translator.v: This module converts a user specified coordinates into a memory address. The output of the module depends on the resolution set by the user. Set this parameter to "160x120" or "320x240". It will cause the VGA adapter to draw each dot on the screen by using a block of 4x4 pixels ("160x120" resolution) or 2x2 pixels ("320x240" resolution). It effectively reduces the screen resolution to an integer fraction of 640x480. It was necessary to reduce the resolution for the Video Memory to fit within the on-chip memory limits.
+
+vga_controller.v: Go through each line of the screen and read the colour each pixel on that line should have from the Video memory. To do that for each (x,y) pixel on the screen convert (x,y) coordinate to a memory_address at which the pixel colour is stored in Video memory. Once the pixel colour is read from video memory its brightness is first increased before it is forwarded to the VGA DAC.
+
+vga_pll.v: This module is what facilitates the communication between the monitor and the board by using the clocks and such.
+
+
+
+
+
+As for what you see when playing:
+All you have to worry about when editing the visuals of the game, is the projectVGA.v file and the visaul.v file.
+
+
 
