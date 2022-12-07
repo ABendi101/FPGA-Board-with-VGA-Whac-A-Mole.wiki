@@ -8,4 +8,9 @@ The first module to dive into is the wam_hrdn.v module. Within this module we ha
 
 The wam_gen.v module then takes in the hardness level of the game. In this module we have wam_gen() and wam_rdn(). wam_rdn() creates a random number 0-7 to decide which hole a mole will appear in. wam_gen() calls out to the wam_par() module within wam_hrdn.v and assigns values to the age of the mole by using the hardness level we discussed. Then wam_gen() uses all this information to generate the moles. It does this constantly as well. 
 
-We then have a wam_hit.v fild with 2 modules within; wam_tap() and wam_hit(). wam_taap() is contantly read the switches to see which ones are turned on. It then send this information to wam_hit(). wam_hit() then checks whether or not there was in fact a mole at the switch that was turned on.
+We then have a wam_hit.v fild with 2 modules within; wam_tap() and wam_hit(). wam_taap() is constantly read the switches to see which ones are turned on. It then send this information to wam_hit(). wam_hit() then checks whether or not there was in fact a mole at the switch that was turned on. If there was it will send a positive hit result if not it wont. It sends this information back to wam_main.v. 
+
+Then information is sent on into wam_scr.v. This File contains wam_scr() and wam_cnt(). wam_scr() receives a positive hit signal and adds to the score and returns it to wam_main.v. wam_cnt() is there incase you wanted to enlarge the scoring capabilities of the design however for our purpose we kept it by 1's and only needed 2 seven segment decoders.
+
+While all this is going on, 
+
