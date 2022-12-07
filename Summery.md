@@ -1,0 +1,3 @@
+**Summery:** 
+
+In conclusion, the Whac-a-Mole game I have here today while greatly influenced by different pieces of work, was mended together to form a workable and playable game. All 14 files work together to create a system to create moles and monitor the hitting of them as well as facilitate the settings for difficulty or pause. It also facilitates an on board display to play the game as well as a VGA display as a cool bonus. Through the collaboration with GitHub and fellow classmates this game came together in a fashion that couldn't of been done completely alone, especially with the absence of much knowledge on the VGA side of things.
