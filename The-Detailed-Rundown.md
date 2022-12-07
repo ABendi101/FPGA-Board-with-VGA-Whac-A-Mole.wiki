@@ -2,9 +2,9 @@
 
 The game runs off of the wam_main.v module which calls out the many different modules to complete tasks for it. Since this game runs on a 50MHz clock, the game is constantly instantiating these other modules so they update the display almost instantaneously. I will explain how the game it'self works and then Get into the display of the board and the VGA.
 
-When it boots up the first condition checked is to see whether or not the "clr" button is on. If you aren't holding down the far right button it will read clr as being equal to 1 because it's active high so when you press the button, the clr will go down to zero and the game will begin. 
+When it boots up the first condition checked is to see whether or not the "clr" button is on. If you aren't holding down the far right button it will read clr as being equal to 1 because it's active high so when you press the button, the clr will go down to zero and the game will begin. This is all written in the wam_main1() module in FSM's. Constantly checking this condition as well as the pause condition. If the pause button is pressed then the entire game will freeze.
 
-The first module to dive into is the wam_hrdn.v module. Within this module we have wam_hrdn() and wam_par(). wam_hrdn() reads what level of difficulty the game is set to. This then sends information back to wam_main.v about how hard the game is. 
+The first module (_other than wam_main1()_) to dive into, is the wam_hrdn.v module. Within this module we have wam_hrdn() and wam_par(). wam_hrdn() reads what level of difficulty the game is set to. This then sends information back to wam_main.v about how hard the game is. 
 
 The wam_gen.v module then takes in the hardness level of the game. In this module we have wam_gen() and wam_rdn(). wam_rdn() creates a random number 0-7 to decide which hole a mole will appear in. wam_gen() calls out to the wam_par() module within wam_hrdn.v and assigns values to the age of the mole by using the hardness level we discussed. Then wam_gen() uses all this information to generate the moles. It does this constantly as well. 
 
