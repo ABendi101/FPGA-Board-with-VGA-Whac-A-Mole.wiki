@@ -1,0 +1,3 @@
+https://youtube.com/shorts/vW0Gd5lQaYw?feature=share 
+
+In this demo you can see the power button held down the entire time. You can also see the moles appear on the monitor as they do on the lights. I move the difficulty up a bit and you can see the moles increase in consistency. You can also see it go way down once I turn the difficulty back down. Then finally you can see the pause function in action.
