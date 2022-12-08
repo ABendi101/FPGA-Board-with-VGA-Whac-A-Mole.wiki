@@ -4,17 +4,20 @@ In this demo you can see the power button held down the entire time. You can als
 
 In Depth Demos:
 
-Link: 
+Link: https://youtube.com/shorts/49E_uiCNWxs?feature=share
 In this demo you can see the on board effect of the difficulty buttons being pressed. You can see the level go up on the display from the button being pressed and you can also see the level go down from the left button being pressed. 
 
-Link:
+Link: https://youtube.com/shorts/NHUNttwUvRc
 In this demo you can see the VGA display of the difficulty levels changing manually. The consistency changes as well as the time they are on the display.
 
-Link: 
+Link: https://youtube.com/shorts/jW-k1BTp96g?feature=share
 This demo shows the on board affect of the pause function being used.
 
-Link: 
+Link: https://youtube.com/shorts/IQX-ufnKlK0?feature=share
 This demo shows the VGA affect of the pause function.
 
-Link:
+Link: https://youtube.com/shorts/q3s8ryGd8nI?feature=share
 This demo shows the difficulty raising on it's own. 
+
+Link: https://youtu.be/IBYiAuhT-uw
+This demo just shows the release of the play button and how it will reset your score and the moles.
